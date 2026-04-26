@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Register page</title>
+    </head>
+    <body>
+        <div class="container">
+        <h2> Register page</h2>
+        <link rel="stylesheet"
+        href="{{url_for('static',filename='style.css')}}">
+        <form method="POST" action="/register">
+            <input type="text" name="username" placeholder="Enter your name"><br><br>
+            <input type="text" name="email" placeholder="Enter email address"><br><br>
+            <input type="password" name="password" placeholder="Enter password"><br><br>
+            <button type="submit">Register</button>
+        </form>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Edit_user</title>
+        <link rel="stylesheet"
+        href="{{url_for('static',filename='style.css')}}">
+    </head>
+    <body>
+        <div class="container">
+        <h2>Edit User</h2>
+        <form method="POST">
+            <input name="username" value="{{user.username}}"><br>
+            <input name="email" value="{{user.email}}"><br>
+            <input type="password" name="password" value="{{user.password}}"><br>
+            <button>Update</button>
+        </form>
+        </div>
+    </body>
+</html>

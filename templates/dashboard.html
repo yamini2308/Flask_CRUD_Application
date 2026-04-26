@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>dashboard</title>
+        <link rel="stylesheet"
+        href="{{url_for('static',filename='style.css')}}">
+    </head>
+    <body>
+        <div class="container">
+        <h2>Welcome {{session['user']}}</h2>
+        <a href="/logout">Logout</a>
+        <br><br>
+        <h3>Add User</h3>
+        <form method="POST" action="/add_user">
+        <input name="username" placeholder="Username">
+        <input name="email" placeholder="Email">
+        <input name="password" placeholder="password">
+        <button>Add</button>
+        </form>
+        <hr>
+        <h3>All Users</h3>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+            {% for user in users %}
+            <tr>
+                <td>{{user.id}}</td>
+                <td>{{user.username}}</td>
+                <td>{{user.email}}</td>
+                <td>
+                    <a href="/edit_user/{{user.id}}">Edit</a>
+                    <a href="/delete_user/{{user.id}}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </body>
+</html>
